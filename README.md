@@ -57,6 +57,26 @@ tags: ["随笔"]
 - `draft: true` 可以暂时隐藏文章
 - 支持中文、代码块、引用、表格、图片等标准 Markdown
 
+### 不想碰命令行？三个双击就能用的脚本
+
+| 脚本 | 作用 |
+|---|---|
+| `start.cmd` | 启动本地预览（http://localhost:4321），边改边看 |
+| `new-post.cmd` | 按提示输入标题/文件名/标签 → 自动生成文章并用记事本打开 |
+| `publish.cmd` | 提交改动并推送到 GitHub → 约 1 分钟后线上更新 |
+
+日常流程：`new-post.cmd` 新建 → 写内容保存 → `start.cmd` 预览 → 满意后 `publish.cmd` 发布。
+改已有文章：直接打开 `src\content\posts\` 里的 `.md` 文件（可先运行 `start.cmd` 预览）。
+
+### 也可以直接在 GitHub 网页上改
+
+1. 打开 https://github.com/khaliljijing-ship-it/khaliljijing-ship-it.github.io
+2. 进入 `src/content/posts/`，点开要改的文章
+3. 点右上角铅笔图标（Edit this file）→ 修改 → 绿色按钮 **Commit changes…** → 确认
+4. 等约 1 分钟，Actions 自动重新部署，网站就更新了
+
+新建文章：`Add file → Create new file`，文件名写 `src/content/posts/文件名.md`，粘贴上面的 frontmatter 模板即可。
+
 ## 常见修改
 
 | 想改什么 | 改哪里 |
