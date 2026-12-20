@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getPublishedPosts } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+---
+<BaseLayout title="文章" description="全部文章">
+  <div class="section-head">
+    <h1 class="page-title">全部文章</h1>
+    <span class="more">共 {posts.length} 篇</span>
+  </div>
+  <PostList posts={posts} />
+</BaseLayout>

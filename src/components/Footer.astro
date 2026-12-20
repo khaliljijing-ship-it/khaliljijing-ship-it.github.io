@@ -1,0 +1,11 @@
+---
+import { SITE } from '../consts';
+
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {year} {SITE.author} · 用 <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> 构建</p>
+    <p><a href="/rss.xml">RSS</a> · <a href="/tags/">标签</a> · <a href="/archive/">归档</a></p>
+  </div>
+</footer>

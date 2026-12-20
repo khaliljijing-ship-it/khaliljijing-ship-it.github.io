@@ -1,0 +1,26 @@
+---
+import { SITE, NAV } from '../consts';
+
+const path = Astro.url.pathname;
+function isActive(href: string) {
+  if (href === '/') return path === '/' || path === '';
+  return path === href || path.startsWith(href);
+}
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">{SITE.author}<span class="brand-dot">.</span></a>
+    <nav class="nav" aria-label="主导航">
+      {
+        NAV.map((item) => (
+          <a
+            class:list={['nav-link', { active: isActive(item.href) }]}
+            href={item.href}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

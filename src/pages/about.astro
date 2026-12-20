@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+---
+<BaseLayout title="关于" description={`关于 ${SITE.author}`}>
+  <div class="section-head">
+    <h1 class="page-title">关于</h1>
+  </div>
+  <div class="about-card">
+    <p>我是 {SITE.author}，一个喜欢折腾电脑、游戏和阅读的人。</p>
+    <p>这里会放一些读书笔记、游戏里的发现，以及偶尔踩到的技术坑。不追热点，写得慢一点。</p>
+    <p>如果你也对这些感兴趣，欢迎通过 RSS 订阅。</p>
+  </div>
+  <p class="post-desc">这个页面在 <code>src/pages/about.astro</code>，可以直接改文案。</p>
+</BaseLayout>

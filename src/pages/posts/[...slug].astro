@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, readingTime, tagHref } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('posts', (p) => !p.data.draft)).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime()
+  );
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1] ?? null, older: posts[i + 1] ?? null },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const minutes = readingTime(post.body);
+---
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class="post">
+    <header class="post-header">
+      <p class="post-date">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        {" · "}
+        {minutes} 分钟阅读
+      </p>
+      <h1 class="post-h1">{post.data.title}</h1>
+      {
+        post.data.tags.length > 0 && (
+          <div class="post-tags">
+            {post.data.tags.map((tag) => (
+              <a class="tag" href={tagHref(tag)}>{tag}</a>
+            ))}
+          </div>
+        )
+      }
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <nav class="post-nav">
+      {
+        newer ? (
+          <a class="post-nav-item" href={`/posts/${newer.id}/`}>
+            <span>← 较新的一篇</span>
+            <strong>{newer.data.title}</strong>
+          </a>
+        ) : <span />
+      }
+      {
+        older ? (
+          <a class="post-nav-item next" href={`/posts/${older.id}/`}>
+            <span>较早的一篇 →</span>
+            <strong>{older.data.title}</strong>
+          </a>
+        ) : <span />
+      }
+    </nav>
+    <a class="back-link" href="/posts/">← 返回文章列表</a>
+  </article>
+</BaseLayout>
